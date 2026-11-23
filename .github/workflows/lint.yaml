@@ -1,0 +1,12 @@
+name: Linting
+
+on: push
+
+jobs:
+  linter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - runs: uv sync --locked
+      - runs: uv run pyright

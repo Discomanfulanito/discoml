@@ -3,6 +3,7 @@ from .Regressor import Regressor
 
 from typing import Self, Any
 
+
 class LinearRegression(BaseEstimator, Regressor):
     def __init__(self):
         self.W = 0
@@ -15,12 +16,13 @@ class LinearRegression(BaseEstimator, Regressor):
 
         return self
 
-    def fit(self, X: Any, y: Any = None):
+    def fit(self, X: Any, y: Any = None) -> Self:
 
-        return 1.0
+        return self
 
-    def score(self):
+    def score(self, X, y) -> float:
         return 2.0
+
 
 if __name__ == "__main__":
     a = LinearRegression()

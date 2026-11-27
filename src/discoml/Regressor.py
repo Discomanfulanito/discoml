@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Any
 
 import numpy as np
 

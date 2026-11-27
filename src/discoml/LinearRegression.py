@@ -56,3 +56,5 @@ if __name__ == "__main__":
 
     print(model.predict(X))
 
+    assert model.coef_
+    assert model.interceipt_

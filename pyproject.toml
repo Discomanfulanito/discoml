@@ -1,7 +1,7 @@
 [project]
 name = "discoml"
 version = "1.0.0"
-description = "Add your description here"
+description = "Scikit-style ml library"
 readme = "README.md"
 authors = [
     { name = "discomanfulanito", email = "pablonecpas@proton.me" }

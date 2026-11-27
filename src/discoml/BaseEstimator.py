@@ -33,7 +33,25 @@ class BaseEstimator(ABC):
             out[p] = value
         return out
 
-    def set_params(self, **params: Any) -> Self: ...
+    def set_params(self, **params: Any) -> Self:
+        valid = self.get_params(deep=True)
+        nested = {}
+
+        for p, v in params.items():
+            name, sep, sub = p.partition("__")
+
+            if name not in valid:
+                raise ValueError(f"Invalid parameter {name!r} for {type(self).__name__}")
+            if sep:
+                nested.setdefault(name, {})[sub] = v
+
+            else:
+                setattr(self, p, v)
+
+        for cls, cls_par in nested.items():
+            getattr(self, cls).set_params(**cls_par)
+
+        return self
 
     @abstractmethod
     def fit(self, X: Any, y: Any = None) -> Self: ...

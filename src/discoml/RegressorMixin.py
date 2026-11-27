@@ -18,3 +18,6 @@ class RegressorMixin(ABC):
         if ss_tot == 0:
             return 1.0 if ss_pred == 0.0 else 0.0
         return (1- ss_pred/ss_tot)
+
+if __name__ == "__main__":
+    print("hi from RegressorMixin.py")

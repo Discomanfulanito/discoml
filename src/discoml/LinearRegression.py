@@ -1,5 +1,5 @@
 from .BaseEstimator import BaseEstimator
-from .Regressor import RegressorMixin
+from .RegressorMixin import RegressorMixin
 
 from typing import Self, Any
 

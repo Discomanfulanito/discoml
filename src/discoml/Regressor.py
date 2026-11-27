@@ -6,7 +6,7 @@ import numpy as np
 
 class RegressorMixin(ABC):
     @abstractmethod
-    def predict(self, X: Any) -> float: ...
+    def predict(self, x: Any) -> float: ...
 
     def score(self, X, y) -> float:
         y = np.asarray(y, dtype=float)

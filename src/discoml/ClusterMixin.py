@@ -5,6 +5,8 @@ import numpy as np
 
 
 class ClusterMixin(ABC):
+    labels_: np.ndarray
+
     @abstractmethod
     def fit(self, x: Any, y: Any = None) -> Self: ...
 

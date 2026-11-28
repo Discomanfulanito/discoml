@@ -1,6 +1,6 @@
 [project]
 name = "discoml"
-version = "1.0.0"
+version = "1.1.0"
 description = "Scikit-style ml library"
 readme = "README.md"
 authors = [

@@ -5,8 +5,9 @@ from typing import Self, Any
 
 import numpy as np
 
+
 class LinearRegression(BaseEstimator, RegressorMixin):
-    def __init__(self, fit_interceipt:bool = True) -> None:
+    def __init__(self, fit_interceipt: bool = True) -> None:
         self.fit_interceipt = fit_interceipt
 
     def fit(self, x: Any, y: Any = None) -> Self:
@@ -35,11 +36,10 @@ class LinearRegression(BaseEstimator, RegressorMixin):
 
         return self
 
-
-    def predict(self, x: Any) -> float:
+    def predict(self, x: Any) -> np.ndarray:
         x = np.asarray(x, dtype=float)
-        
-        if x.ndim ==1:
+
+        if x.ndim == 1:
             x = x.reshape(-1, 1)
 
         return x @ self.coef_ + self.interceipt_
@@ -48,7 +48,7 @@ class LinearRegression(BaseEstimator, RegressorMixin):
 if __name__ == "__main__":
     model = LinearRegression()
     X = np.array([1, 2, 3, 4, 10, 312, 3125])
-    Y = 2*X
+    Y = 2 * X
     model.fit(X, Y)
 
     print(model.coef_)

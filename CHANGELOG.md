@@ -2,6 +2,24 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-02)
+
+### Bug Fixes
+
+- **metrics**: Adding metrics file
+  ([`ed303a2`](https://github.com/Discomanfulanito/discoML/commit/ed303a2d701c8936bb664f6535675ee4f26dc2c4))
+
+### Chores
+
+- Updating uv.lock
+  ([`3f57f2f`](https://github.com/Discomanfulanito/discoML/commit/3f57f2f1fe428d93855d169623706c89006a9235))
+
+### Features
+
+- **_classification**: Added classification to metrics submodule
+  ([`4e34790`](https://github.com/Discomanfulanito/discoML/commit/4e34790b3757a490bf90f9390dd1c5231f981945))
+
+
 ## v1.1.0 (2026-11-28)
 
 ### Bug Fixes

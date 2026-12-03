@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.2.1 (2026-12-03)
+
+### Bug Fixes
+
+- **lock**: Fixed uv.lock
+  ([`e01a74b`](https://github.com/Discomanfulanito/discoml/commit/e01a74bcbfe73d07f6f49931f2e24a1e1189035d))
+
+
 ## v1.2.0 (2026-12-02)
 
 ### Bug Fixes

@@ -84,17 +84,14 @@ def roc_curve(
     y_score = np.array(y_score)
     y_true = np.array(y_true)
 
-    tpr = []
-    fpr = []
+    # broadcast mask operation
+    p_mask = y_score[:, None] >= thresholds[None, :]
 
-    for th in thresholds:
-        p_mask = y_score >= th
-        tp = np.sum((p_mask == 1) & (y_true == 1))
-        fp = np.sum((p_mask == 1) & (y_true == 0))
-        fn = np.sum((p_mask == 0) & (y_true == 1))
-        tn = np.sum((p_mask == 0) & (y_true == 0))
+    tp = np.sum((p_mask == 1) & (y_true[:, None] == 1), axis=0)
+    fp = np.sum((p_mask == 1) & (y_true[:, None] == 0), axis=0)
+    fn = np.sum((p_mask == 0) & (y_true[:, None] == 1), axis=0)
+    tn = np.sum((p_mask == 0) & (y_true[:, None] == 0), axis=0)
 
-        tpr.append(tp / (tp + fn))
-        fpr.append(fp / (fp + tn))
-
-    return np.array(fpr), np.array(tpr), thresholds
+    tpr = tp / (tp + fn)
+    fpr = fp / (fp + tn)
+    return fpr, tpr, thresholds

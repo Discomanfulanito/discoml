@@ -74,7 +74,11 @@ def roc_curve(
 
     """
 
-    n_thresholds = 100
+    if pos_label is None:
+        pos_label = 1
+
+    if len(np.unique(y_true)) == 1:
+        raise ValueError()
 
     # thresholds = np.linspace(1.0, 0.0, n_thresholds)
     thresholds = np.unique(y_score)
@@ -87,11 +91,26 @@ def roc_curve(
     # broadcast mask operation
     p_mask = y_score[:, None] >= thresholds[None, :]
 
-    tp = np.sum((p_mask == 1) & (y_true[:, None] == 1), axis=0)
-    fp = np.sum((p_mask == 1) & (y_true[:, None] == 0), axis=0)
-    fn = np.sum((p_mask == 0) & (y_true[:, None] == 1), axis=0)
-    tn = np.sum((p_mask == 0) & (y_true[:, None] == 0), axis=0)
+    if sample_weight is not None:
+        sample_weight = np.array(sample_weight)
+    else:
+        sample_weight = np.ones_like(y_true)
 
-    tpr = tp / (tp + fn)
-    fpr = fp / (fp + tn)
+    p_mask = sample_weight[:, None] * p_mask
+
+    tp = np.sum((p_mask == 1) & (y_true[:, None] == pos_label), axis=0)
+    fp = np.sum((p_mask == 1) & (y_true[:, None] != pos_label), axis=0)
+    fn = np.sum((p_mask == 0) & (y_true[:, None] == pos_label), axis=0)
+    tn = np.sum((p_mask == 0) & (y_true[:, None] != pos_label), axis=0)
+
+    pos_total = tp + fn
+    neg_total = fp + tn
+
+    tpr = np.divide(
+        tp, pos_total, out=np.zeros_like(tp, dtype=float), where=pos_total > 0
+    )
+    fpr = np.divide(
+        fp, neg_total, out=np.zeros_like(fp, dtype=float), where=neg_total > 0
+    )
+
     return fpr, tpr, thresholds

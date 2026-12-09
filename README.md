@@ -53,7 +53,7 @@ Inputs are NumPy-compatible arrays: `X` has shape `(n_samples, n_features)` and 
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/discoML.git
+git clone https://github.com/discomanfulanito/discoML.git
 cd discoML
 pip install -e .
 ```

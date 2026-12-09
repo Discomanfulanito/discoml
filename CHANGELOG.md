@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.2.2 (2026-12-09)
+
+### Bug Fixes
+
+- **README**: Added first README version
+  ([`9a0d55c`](https://github.com/Discomanfulanito/discoml/commit/9a0d55c3ea268bf44f4612b3e10a0ba498d92ece))
+
+
 ## v1.2.1 (2026-12-03)
 
 ### Bug Fixes

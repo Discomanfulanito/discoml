@@ -2,4 +2,4 @@ def main() -> None:
     print("Hello from discoml!")
 
 
-__version__: str = "1.2.1"
+__version__: str = "1.2.2"
